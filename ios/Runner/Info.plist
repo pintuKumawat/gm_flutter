@@ -70,6 +70,14 @@
 	<string>We need your location to deliver orders to the correct address and find nearby stores.</string>
 	<key>NSLocationAlwaysUsageDescription</key>
 	<string>We need your location to deliver orders to the correct address and find nearby stores.</string>
+	<key>NSLocationAlwaysAndWhenInUseUsageDescription</key>
+	<string>We need your location to deliver orders to the correct address and find nearby stores.</string>
+	<key>NSMicrophoneUsageDescription</key>
+	<string>We need access to your microphone so you can search for products using your voice.</string>
+	<key>NSSpeechRecognitionUsageDescription</key>
+	<string>We use speech recognition to turn your voice into search text.</string>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
 	<key>NSCameraUsageDescription</key>
 	<string>We need access to your camera to let you upload profile pictures.</string>
 	<key>NSPhotoLibraryUsageDescription</key>

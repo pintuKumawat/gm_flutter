@@ -33,12 +33,12 @@ class _SplashScreenState extends State<SplashScreen> {
   }
 
   @override
-  Widget build(BuildContext context) {
+  Widget build(BuildContext context) {  
     return Scaffold(
       backgroundColor: AppColors.background,
       body: Container(
         width: double.infinity,
-        height: double.infinity,
+        height: double.infinity, 
         decoration: const BoxDecoration(
           color: Colors.white
           // gradient: LinearGradient(
