@@ -6,7 +6,7 @@ class RegisterRequest {
   final String email;
   final String password;
 
-  const RegisterRequest({
+  const RegisterRequest({  
     required this.firstName,
     required this.lastName,
     required this.phone,

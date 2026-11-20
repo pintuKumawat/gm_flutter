@@ -36,7 +36,7 @@ class _SplashScreenState extends State<SplashScreen> {
   Widget build(BuildContext context) {  
     return Scaffold(
       backgroundColor: AppColors.background,
-      body: Container(
+      body: Container( 
         width: double.infinity,
         height: double.infinity, 
         decoration: const BoxDecoration(
@@ -45,7 +45,7 @@ class _SplashScreenState extends State<SplashScreen> {
           //   begin: Alignment.topLeft,
           //   end: Alignment.bottomRight,
           //   colors: [
-          //     AppColors.bannerPurpleStart,
+          //     AppColors.bannerPurpleStart,bn  
           //     AppColors.bannerPurpleMiddle,
           //     AppColors.bannerPurpleEnd,
           //   ],

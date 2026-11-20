@@ -39,6 +39,13 @@ class FirebaseNotificationService {
       sound: true,
     );
 
+    // iOS foreground notification presentation options
+    await _messaging.setForegroundNotificationPresentationOptions(
+      alert: true,
+      badge: true,
+      sound: true,
+    );
+
     // 3. Must initialize local notifications before listening to onMessage
     // so incoming foreground notifications can be processed and shown immediately.
     await _setupLocalNotifications();
@@ -104,8 +111,15 @@ class FirebaseNotificationService {
     }
 
     // Android notification icons must be valid drawable resources (e.g. @drawable/ic_notification) for status-bar display.
+    const DarwinInitializationSettings darwinSettings = DarwinInitializationSettings(
+      requestAlertPermission: true,
+      requestBadgePermission: true,
+      requestSoundPermission: true,
+    );
+
     const InitializationSettings initializationSettings = InitializationSettings(
       android: AndroidInitializationSettings('@drawable/ic_notification'),
+      iOS: darwinSettings,
     );
 
     await _localNotifications.initialize(
@@ -147,6 +161,11 @@ class FirebaseNotificationService {
             importance: Importance.max,
             priority: Priority.high,
             icon: '@drawable/ic_notification',
+          ),
+          iOS: DarwinNotificationDetails(
+            presentAlert: true,
+            presentBadge: true,
+            presentSound: true,
           ),
         ),
         payload: jsonEncode(message.data),
@@ -198,4 +217,4 @@ class FirebaseNotificationService {
     }
   }
 }
-
+
