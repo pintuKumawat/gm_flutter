@@ -14,6 +14,7 @@ import 'package:grahmitracus/providers/profile/profile_provider.dart';
 import 'package:grahmitracus/core/services/auth_guard.dart';
 import 'package:grahmitracus/screens/auth/login_page.dart';
 import 'package:grahmitracus/screens/location/location_picker_screen.dart';
+import 'package:grahmitracus/widgets/app_back_button.dart';
 import 'package:grahmitracus/widgets/delivery_location_banner.dart';
 
 class CartScreen extends StatefulWidget {
@@ -595,23 +596,7 @@ class _CartScreenState extends State<CartScreen> {
       backgroundColor: Colors.white,
       elevation: 0,
       scrolledUnderElevation: 0,
-      leading: IconButton(
-        onPressed: () => Navigator.pop(context),
-        icon: Container(
-          width: 34.r,
-          height: 34.r,
-          decoration: BoxDecoration(
-            color: const Color(0xFFF1F5F9),
-            shape: BoxShape.circle,
-            border: Border.all(color: const Color(0xFFE2E8F0)),
-          ),
-          child: const Icon(
-            Icons.arrow_back_ios_new_rounded,
-            size: 15,
-            color: Color(0xFF0F172A),
-          ),
-        ),
-      ),
+      leading: const AppBackButton(),
       title: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [

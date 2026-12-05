@@ -7,6 +7,7 @@ import 'package:grahmitracus/models/location/serviceable_location_model.dart';
 import 'package:grahmitracus/models/location/user_address_model.dart';
 import 'package:grahmitracus/providers/location/location_provider.dart';
 import 'package:grahmitracus/screens/location/add_address_modal.dart';
+import 'package:grahmitracus/widgets/app_back_button.dart';
 
 /// Location Picker Screen matching Next.js `LocationPicker.js`
 /// Allows users to detect location, pick deliverable areas, manage saved addresses,
@@ -761,17 +762,7 @@ class _LocationPickerScreenState extends State<LocationPickerScreen> {
       backgroundColor: Colors.white,
       elevation: 0,
       scrolledUnderElevation: 0,
-      leading: IconButton(
-        icon: Icon(
-          Icons.chevron_left_rounded,
-          size: 28.sp,
-          color: const Color(0xFF1F2937),
-        ),
-        onPressed: () {
-          HapticFeedback.lightImpact();
-          Navigator.pop(context);
-        },
-      ),
+      leading: const AppBackButton(),
       titleSpacing: 0,
       title: Text(
         locationProv.hasSelectedLocation &&

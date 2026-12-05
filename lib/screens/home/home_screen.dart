@@ -1,6 +1,6 @@
 import 'dart:async'; 
 import 'package:flutter/material.dart';
-import 'package:flutter/services.dart';
+import 'package:flutter/services.dart'; 
 import 'package:provider/provider.dart';
 import 'package:grahmitracus/core/constants/constants.dart';
 import 'package:grahmitracus/core/responsive/responsive.dart';
@@ -25,11 +25,12 @@ import 'package:grahmitracus/providers/cart/cart_provider.dart';
 import 'package:grahmitracus/screens/cart/cart_screen.dart';
 import 'package:grahmitracus/widgets/product_card.dart';
 import 'package:grahmitracus/widgets/delivery_location_banner.dart';
+import 'package:grahmitracus/widgets/shimmer_loading.dart';
 
 class HomeScreen extends StatefulWidget {
   final void Function(int index)? onTabChange;
 
-  const HomeScreen({super.key, this.onTabChange});
+  const HomeScreen({super.key, this.onTabChange}); 
 
   @override
   State<HomeScreen> createState() => _HomeScreenState();
@@ -57,6 +58,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   void didChangeDependencies() {
+    
     super.didChangeDependencies();
 
     // Listen to active area changes to dynamically refetch products
@@ -83,7 +85,7 @@ class _HomeScreenState extends State<HomeScreen> {
           areaId: currentAreaId,
           forceRefresh: true,
         );
-      });
+      });    
     }
   }
 
@@ -650,7 +652,7 @@ class _HomeScreenState extends State<HomeScreen> {
 
   @override
   Widget build(BuildContext context) {
-    final cart = context.watch<CartProvider>();
+   //  final cart = context.watch<CartProvider>();
 
     return Scaffold(
       backgroundColor: Colors.white,
@@ -661,7 +663,7 @@ class _HomeScreenState extends State<HomeScreen> {
           child: Column(
             crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // 1. Modern Header & Fast Delivery Badge
+              // 1. Modern Header & Fast Delivery Badge      
               _buildTopHeader(),
 
               // Delivery Location Banner (shown when no delivery location has been set)
@@ -749,7 +751,7 @@ class _HomeScreenState extends State<HomeScreen> {
                 height: 25.h,
                 fit: BoxFit.contain,
               ),
-
+ 
               // Action Buttons: Cart + Profile
               Row(
                 children: [
@@ -1116,44 +1118,31 @@ class _HomeScreenState extends State<HomeScreen> {
 
           return Padding(
             padding: EdgeInsets.symmetric(horizontal: horizontalPadding),
-            child: Row(
-              mainAxisAlignment: MainAxisAlignment.spaceBetween,
-              children: List.generate(4, (index) {
-                return SizedBox(
-                  width: itemWidth,
-                  child: Column(
-                    children: [
-                      Container(
-                        width: 52.w, 
-                        height: 52.w,
-                        decoration: const BoxDecoration(   
-                          color: AppColors.subtleBackground,
+            child: ShimmerEffect(
+              child: Row(
+                mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                children: List.generate(4, (index) {
+                  return SizedBox(
+                    width: itemWidth,
+                    child: Column(
+                      mainAxisSize: MainAxisSize.min,
+                      children: [
+                        ShimmerBox(
+                          width: 28.w,
+                          height: 28.w,
                           shape: BoxShape.circle,
                         ),
-                        child: const Center(
-                          child: SizedBox(
-                            width: 18,
-                            height: 18,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: AppColors.brandPurple,
-                            ),
-                          ),
+                        6.height,
+                        ShimmerBox(
+                          width: 46.w,
+                          height: 10.h,
+                          borderRadius: 4.r,
                         ),
-                      ),
-                      6.height,
-                      Container(
-                        width: 44.w,
-                        height: 10.h,
-                        decoration: BoxDecoration(
-                          color: AppColors.subtleBackground,
-                          borderRadius: BorderRadius.circular(4.r),
-                        ),
-                      ),
-                    ],
-                  ),
-                );
-              }),
+                      ],
+                    ),
+                  );
+                }),
+              ),
             ),
           );
         }
@@ -1321,11 +1310,19 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
-  /// 5. Promotional Banner Carousel: API-Connected Spotlight Banners with Fallback
+  /// 5. Promotional Banner Carousel: API-Connected Spotlight Banners with Shimmer Loading
   Widget _buildPromoBannerCarousel() {
     return Consumer<SpotlightBannerProvider>(
       builder: (context, spotlightProvider, child) {
         final apiBanners = spotlightProvider.banners;
+        final bool isBannerLoading =
+            !spotlightProvider.hasFetched ||
+            (spotlightProvider.isLoading && apiBanners.isEmpty);
+
+        if (isBannerLoading) {
+          return _buildPromoBannerShimmer();
+        }
+
         final bool hasApiBanners = apiBanners.isNotEmpty;
         final int bannerCount = hasApiBanners
             ? apiBanners.length
@@ -1384,9 +1381,84 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  /// Shimmer placeholder for the spotlight banner carousel while loading
+  Widget _buildPromoBannerShimmer() {
+    return Column(
+      children: [
+        Container(
+          height: 168.h,
+          margin: EdgeInsets.symmetric(horizontal: 10.w),
+          decoration: BoxDecoration(
+            color: const Color(0xFFF8FAFC),
+            borderRadius: BorderRadius.circular(8.r),
+            border: Border.all(color: const Color(0xFFEAECEF)),
+          ),
+          clipBehavior: Clip.antiAlias,
+          child: _buildBannerCardShimmerBody(),
+        ),
+        8.height,
+        ShimmerEffect(
+          child: Row(
+            mainAxisAlignment: MainAxisAlignment.center,
+            children: List.generate(3, (index) {
+              return Container(
+                margin: EdgeInsets.symmetric(horizontal: 3.w),
+                width: index == 0 ? 16.w : 5.w,
+                height: 4.h,
+                decoration: BoxDecoration(
+                  color: const Color(0xFFEAECEF),
+                  borderRadius: BorderRadius.circular(3.r),
+                ),
+              );
+            }),
+          ),
+        ),
+      ],
+    );
+  }
+
+  /// Shimmer skeleton body matching the banner card proportions
+  Widget _buildBannerCardShimmerBody() {
+    return ShimmerEffect(
+      child: Padding(
+        padding: EdgeInsets.symmetric(horizontal: 14.w, vertical: 14.h),
+        child: Row(
+          children: [
+            Expanded(
+              flex: 6,
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                mainAxisAlignment: MainAxisAlignment.center,
+                children: [
+                  ShimmerBox(width: 88.w, height: 18.h, borderRadius: 6.r),
+                  10.height,
+                  ShimmerBox(width: 155.w, height: 18.h, borderRadius: 6.r),
+                  8.height,
+                  ShimmerBox(width: 120.w, height: 12.h, borderRadius: 4.r),
+                  14.height,
+                  ShimmerBox(width: 92.w, height: 24.h, borderRadius: 16.r),
+                ],
+              ),
+            ),
+            12.width,
+            Expanded(
+              flex: 3,
+              child: ShimmerBox(
+                width: double.infinity,
+                height: double.infinity,
+                borderRadius: 12.r,
+              ),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
   /// Dynamic API Spotlight Banner Card
   Widget _buildSpotlightBannerCard(SpotlightBannerModel banner) {
     final imgUrl = banner.fullImageUrl;
+    final bool hasImage = imgUrl != null && imgUrl.isNotEmpty;
     final List<List<Color>> gradients = [
       [
         const Color(0xFF6B21A8),
@@ -1409,34 +1481,53 @@ class _HomeScreenState extends State<HomeScreen> {
     return Container(
       margin: EdgeInsets.symmetric(horizontal: 10.w),
       decoration: BoxDecoration(
-        gradient: LinearGradient(
-          colors: gradient,
-          begin: Alignment.topLeft,
-          end: Alignment.bottomRight,
-        ),
+        color: hasImage ? const Color(0xFFF8FAFC) : null,
+        gradient: hasImage
+            ? null
+            : LinearGradient(
+                colors: gradient,
+                begin: Alignment.topLeft,
+                end: Alignment.bottomRight,
+              ),
         borderRadius: BorderRadius.circular(8.r),
-        boxShadow: [
-          BoxShadow(
-            color: gradient[1].withValues(alpha: 0.28),
-            blurRadius: 10,
-            offset: const Offset(0, 4),
-          ),
-        ],
+        border: hasImage ? Border.all(color: const Color(0xFFEAECEF)) : null,
+        boxShadow: hasImage
+            ? null
+            : [
+                BoxShadow(
+                  color: gradient[1].withValues(alpha: 0.28),
+                  blurRadius: 10,
+                  offset: const Offset(0, 4),
+                ),
+              ],
       ),
       clipBehavior: Clip.antiAlias,
-      child: (imgUrl != null && imgUrl.isNotEmpty)
+      child: hasImage
           ? Stack(
               fit: StackFit.expand,
               children: [
                 Image.network(
                   imgUrl,
                   fit: BoxFit.cover,
+                  loadingBuilder: (context, child, loadingProgress) {
+                    if (loadingProgress == null) return child;
+                    return _buildBannerCardShimmerBody();
+                  },
                   errorBuilder: (context, error, stackTrace) {
-                    return _buildPromoBannerContent(
-                      title: banner.title,
-                      discount: 'MEGA OFFER',
-                      tagline: 'Har Order me Apna Pan',
-                      gradient: gradient,
+                    return Container(
+                      decoration: BoxDecoration(
+                        gradient: LinearGradient(
+                          colors: gradient,
+                          begin: Alignment.topLeft,
+                          end: Alignment.bottomRight,
+                        ),
+                      ),
+                      child: _buildPromoBannerContent(
+                        title: banner.title,
+                        discount: 'MEGA OFFER',
+                        tagline: 'Har Order me Apna Pan',
+                        gradient: gradient,
+                      ),
                     );
                   },
                 ),
@@ -1893,52 +1984,37 @@ class _HomeScreenState extends State<HomeScreen> {
             top: 4.h,
             bottom: 14.h,
           ),
-          child: Column(
-            crossAxisAlignment: CrossAxisAlignment.start,
-            children: [
-              Container(
-                width: 130.w,
-                height: 18.h,
-                decoration: BoxDecoration(
-                  color: const Color(0xFFE2E8F0),
-                  borderRadius: BorderRadius.circular(4.r),
+          child: ShimmerEffect(
+            child: Column(
+              crossAxisAlignment: CrossAxisAlignment.start,
+              children: [
+                ShimmerBox(width: 130.w, height: 18.h, borderRadius: 4.r),
+                12.height,
+                Row(
+                  mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                  children: List.generate(4, (index) {
+                    return SizedBox(
+                      width: cardWidth,
+                      child: Column(
+                        children: [
+                          ShimmerBox(
+                            width: boxSize,
+                            height: boxSize,
+                            borderRadius: 14.r,
+                          ),
+                          6.height,
+                          ShimmerBox(
+                            width: boxSize * 0.8,
+                            height: 10.h,
+                            borderRadius: 4.r,
+                          ),
+                        ],
+                      ),
+                    );
+                  }),
                 ),
-              ),
-              12.height,
-              Row(
-                mainAxisAlignment: MainAxisAlignment.spaceBetween,
-                children: List.generate(4, (index) {
-                  return SizedBox(
-                    width: cardWidth,
-                    child: Column(
-                      children: [
-                        Container(
-                          width: boxSize,
-                          height: boxSize,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFF1F5F9),
-                            borderRadius: BorderRadius.circular(14.r),
-                            border: Border.all(
-                              color: const Color(0xFFE2E8F0),
-                              width: 1.0,
-                            ),
-                          ),
-                        ),
-                        6.height,
-                        Container(
-                          width: boxSize * 0.8,
-                          height: 10.h,
-                          decoration: BoxDecoration(
-                            color: const Color(0xFFF1F5F9),
-                            borderRadius: BorderRadius.circular(4.r),
-                          ),
-                        ),
-                      ],
-                    ),
-                  );
-                }),
-              ),
-            ],
+              ],
+            ),
           ),
         );
       },
@@ -2204,22 +2280,38 @@ class _HomeScreenState extends State<HomeScreen> {
                   child: Row(
                     children: List.generate(4, (index) {
                       return Container(
-                        width: 142.w,
-                        height: 210.h,
+                        width: 146.w,
+                        height: 180.h,
                         margin: EdgeInsets.only(right: 12.w),
+                        padding: EdgeInsets.all(10.r),
                         decoration: BoxDecoration(
                           color: Colors.white,
                           borderRadius: BorderRadius.circular(16.r),
                           border: Border.all(color: const Color(0xFFE9EDF4)),
                         ),
-                        child: const Center(
-                          child: SizedBox(
-                            width: 24,
-                            height: 24,
-                            child: CircularProgressIndicator(
-                              strokeWidth: 2,
-                              color: AppColors.brandPurple,
-                            ),
+                        child: ShimmerEffect(
+                          child: Column(
+                            crossAxisAlignment: CrossAxisAlignment.start,
+                            children: [
+                              Expanded(
+                                child: ShimmerBox(
+                                  width: double.infinity,
+                                  borderRadius: 12.r,
+                                ),
+                              ),
+                              10.height,
+                              ShimmerBox(
+                                width: 100.w,
+                                height: 12.h,
+                                borderRadius: 4.r,
+                              ),
+                              6.height,
+                              ShimmerBox(
+                                width: 65.w,
+                                height: 10.h,
+                                borderRadius: 4.r,
+                              ),
+                            ],
                           ),
                         ),
                       );

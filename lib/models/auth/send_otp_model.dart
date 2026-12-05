@@ -6,7 +6,7 @@ class SendOtpRequest {
     required this.phone,
   });
 
-  Map<String, dynamic> toJson() => {
+  Map<String, dynamic> toJson() => {  
         'phone': phone,
       };
 

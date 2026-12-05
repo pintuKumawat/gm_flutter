@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import 'package:grahmitracus/core/constants/constants.dart';
 import 'package:grahmitracus/core/responsive/responsive.dart';
 import 'package:grahmitracus/providers/profile/profile_provider.dart';
+import 'package:grahmitracus/widgets/app_back_button.dart';
 
 class EditProfileScreen extends StatefulWidget {
   const EditProfileScreen({super.key});
@@ -134,11 +135,7 @@ class _EditProfileScreenState extends State<EditProfileScreen>
         backgroundColor: AppColors.background,
         elevation: 0,
         scrolledUnderElevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back_ios_new_rounded,
-              color: AppColors.textPrimary, size: 18.sp),
-          onPressed: () => Navigator.pop(context),
-        ),
+        leading: const AppBackButton(),
         title: Text('Edit Profile', style: AppTextStyles.screenTitle),
       ),
       body: FadeTransition(

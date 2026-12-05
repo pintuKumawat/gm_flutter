@@ -13,6 +13,7 @@ import 'package:grahmitracus/core/services/auth_storage_service.dart';
 import 'package:grahmitracus/providers/cart/order_provider.dart';
 import 'package:grahmitracus/providers/profile/wallet_provider.dart';
 import 'package:grahmitracus/screens/main_nav/main_navigation_screen.dart';
+import 'package:grahmitracus/widgets/app_back_button.dart';
 
 class RegisterOtpScreen extends StatefulWidget {
   final RegisterVerifyRequest registerData;
@@ -327,10 +328,7 @@ class _RegisterOtpScreenState extends State<RegisterOtpScreen> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         elevation: 0,
-        leading: IconButton(
-          icon: const Icon(Icons.arrow_back, color: Colors.black),
-          onPressed: () => Navigator.pop(context),
-        ),
+        leading: const AppBackButton(),
         title: Text(
           'Verify Registration OTP',
           style: AppTextStyles.plusJakartaSans(

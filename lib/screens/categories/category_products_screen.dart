@@ -9,6 +9,7 @@ import 'package:grahmitracus/models/product/home_product_model.dart';
 import 'package:grahmitracus/providers/cart/cart_provider.dart';
 import 'package:grahmitracus/screens/cart/cart_screen.dart';
 import 'package:grahmitracus/screens/product/product_detail_screen.dart';
+import 'package:grahmitracus/widgets/app_back_button.dart';
 import 'package:grahmitracus/widgets/product_card.dart';
 import 'package:font_awesome_flutter/font_awesome_flutter.dart';
 
@@ -268,14 +269,7 @@ class _CategoryProductsScreenState extends State<CategoryProductsScreen> {
         backgroundColor: Colors.white,
         elevation: 0,
         scrolledUnderElevation: 0,
-        leading: IconButton(
-          icon: Icon(
-            Icons.arrow_back_rounded,
-            color: const Color(0xFF0F172A),
-            size: 22.sp,
-          ),
-          onPressed: () => Navigator.pop(context),
-        ),
+        leading: const AppBackButton(),
         title: Text(
           widget.categoryName,
           style: AppTextStyles.screenTitle.copyWith(

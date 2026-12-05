@@ -9,6 +9,7 @@ import 'package:grahmitracus/models/product/product_detail_model.dart';
 import 'package:grahmitracus/providers/cart/cart_provider.dart';
 import 'package:grahmitracus/providers/product/product_detail_provider.dart';
 import 'package:grahmitracus/screens/cart/cart_screen.dart';
+import 'package:grahmitracus/widgets/app_back_button.dart';
 import 'package:grahmitracus/widgets/product_card.dart';
 
 /// Product Details Screen designed to match the Next.js Frontend ProductDetails view
@@ -403,25 +404,7 @@ class _ProductDetailScreenState extends State<ProductDetailScreen> {
       elevation: 0,
       scrolledUnderElevation: 1,
       surfaceTintColor: Colors.transparent,
-      leading: Padding(
-        padding: EdgeInsets.all(8.r),
-        child: InkWell(
-          onTap: () => Navigator.maybePop(context),
-          borderRadius: BorderRadius.circular(12.r),
-          child: Container(
-            decoration: BoxDecoration(
-              color: const Color(0xFFF8FAFC),
-              borderRadius: BorderRadius.circular(12.r),
-              border: Border.all(color: const Color(0xFFE2E8F0)),
-            ),
-            child: const Icon(
-              Icons.arrow_back_ios_new_rounded,
-              color: Color(0xFF0F172A),
-              size: 16,
-            ),
-          ),
-        ),
-      ),
+      leading: const AppBackButton(),
       title: Consumer<ProductDetailProvider>(
         builder: (context, provider, child) {
           final title = provider.product?.category ?? 'Product Details';

@@ -7,6 +7,7 @@ import 'package:grahmitracus/models/location/user_address_model.dart';
 import 'package:grahmitracus/screens/location/add_address_modal.dart';
 import 'package:grahmitracus/core/responsive/size__extensions.dart';
 import 'package:grahmitracus/providers/profile/profile_provider.dart';
+import 'package:grahmitracus/widgets/app_back_button.dart';
 
 class SavedAddressesScreen extends StatelessWidget {
   const SavedAddressesScreen({super.key});
@@ -34,10 +35,7 @@ class SavedAddressesScreen extends StatelessWidget {
         backgroundColor: AppColors.background,
         elevation: 0,
         scrolledUnderElevation: 0,
-        leading: IconButton(
-          icon: Icon(Icons.arrow_back_rounded, color: AppColors.textPrimary),
-          onPressed: () => Navigator.pop(context),
-        ),
+        leading: const AppBackButton(),
         title: Text(
           'Saved Addresses',
           style: AppTextStyles.plusJakartaSans(

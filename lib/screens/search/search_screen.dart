@@ -12,6 +12,7 @@ import 'package:grahmitracus/providers/product/search_provider.dart';
 import 'package:grahmitracus/screens/cart/cart_screen.dart';
 import 'package:grahmitracus/screens/location/location_picker_screen.dart';
 import 'package:grahmitracus/screens/product/product_detail_screen.dart';
+import 'package:grahmitracus/widgets/app_back_button.dart';
 import 'package:speech_to_text/speech_to_text.dart' as stt;
 
 /// Product Search Screen matching Next.js MobileSearch view with instant suggestion,
@@ -389,17 +390,7 @@ class _SearchScreenState extends State<SearchScreen>
       backgroundColor: Colors.white,
       elevation: 0,
       scrolledUnderElevation: 0,
-      leading: IconButton(
-        icon: Icon(
-          Icons.chevron_left_rounded,
-          size: 28.sp,
-          color: const Color(0xFF1F2937),
-        ),
-        onPressed: () {
-          HapticFeedback.lightImpact();
-          Navigator.pop(context);
-        },
-      ),
+      leading: const AppBackButton(),
       titleSpacing: 0,
       title: GestureDetector(
         onTap: () {

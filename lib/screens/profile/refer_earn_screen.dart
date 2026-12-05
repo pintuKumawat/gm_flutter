@@ -7,6 +7,7 @@ import 'package:grahmitracus/core/constants/constants.dart';
 import 'package:grahmitracus/core/responsive/size__extensions.dart';
 import 'package:grahmitracus/providers/profile/wallet_provider.dart';
 import 'package:grahmitracus/providers/profile/referral_provider.dart';
+import 'package:grahmitracus/widgets/app_back_button.dart';
 
 class ReferEarnScreen extends StatefulWidget {
   const ReferEarnScreen({super.key});
@@ -111,13 +112,7 @@ class _ReferEarnScreenState extends State<ReferEarnScreen> {
         backgroundColor: AppColors.background,
         elevation: 0,
         scrolledUnderElevation: 0,
-        leading: IconButton(
-          icon: const Icon(
-            Icons.arrow_back_rounded,
-            color: AppColors.textPrimary,
-          ),
-          onPressed: () => Navigator.pop(context),
-        ),
+        leading: const AppBackButton(),
         title: Text(
           'Refer & Earn',
           style: AppTextStyles.plusJakartaSans(

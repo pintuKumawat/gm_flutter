@@ -5,6 +5,7 @@ import 'package:grahmitracus/core/constants/constants.dart';
 import 'package:grahmitracus/core/responsive/responsive.dart';
 import 'package:grahmitracus/models/transaction/transaction_model.dart';
 import 'package:grahmitracus/providers/transaction/transaction_provider.dart';
+import 'package:grahmitracus/widgets/app_back_button.dart';
 
 class TransactionsScreen extends StatefulWidget {
   const TransactionsScreen({super.key});
@@ -61,17 +62,7 @@ class _TransactionsScreenState extends State<TransactionsScreen> {
         backgroundColor: Colors.white,
         elevation: 0,
         scrolledUnderElevation: 0,
-        leading: IconButton(
-          icon: Icon(
-            Icons.chevron_left_rounded,
-            size: 28.sp,
-            color: const Color(0xFF0F172A),
-          ),
-          onPressed: () {
-            HapticFeedback.lightImpact();
-            Navigator.pop(context);
-          },
-        ),
+        leading: const AppBackButton(),
         actions: [
           Consumer<TransactionProvider>(
             builder: (context, provider, _) {

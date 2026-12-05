@@ -10,6 +10,7 @@ import 'package:grahmitracus/providers/location/location_provider.dart';
 import 'package:grahmitracus/providers/product/vendor_provider.dart';
 import 'package:grahmitracus/screens/cart/cart_screen.dart';
 import 'package:grahmitracus/screens/product/product_detail_screen.dart';
+import 'package:grahmitracus/widgets/app_back_button.dart';
 import 'package:grahmitracus/widgets/product_card.dart';
 
 /// Storefront screen displaying details and products for a specific vendor
@@ -375,14 +376,7 @@ class _VendorStoreScreenState extends State<VendorStoreScreen> {
       backgroundColor: Colors.white,
       elevation: 0,
       scrolledUnderElevation: 1,
-      leading: IconButton(
-        icon: const Icon(
-          Icons.arrow_back_ios_new_rounded,
-          color: Color(0xFF1E293B),
-          size: 20,
-        ),
-        onPressed: () => Navigator.pop(context),
-      ),
+      leading: const AppBackButton(),
       title: Text(
         widget.vendor.storeName,
         style: AppTextStyles.poppins(

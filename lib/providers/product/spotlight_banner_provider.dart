@@ -12,11 +12,13 @@ class SpotlightBannerProvider extends ChangeNotifier {
 
   List<SpotlightBannerModel> _banners = [];
   bool _isLoading = false;
+  bool _hasFetched = false;
   String? _errorMessage;
 
   // Getters
   List<SpotlightBannerModel> get banners => _banners;
   bool get isLoading => _isLoading;
+  bool get hasFetched => _hasFetched;
   String? get errorMessage => _errorMessage;
   bool get hasError => _errorMessage != null && _errorMessage!.isNotEmpty;
 
@@ -42,14 +44,17 @@ class SpotlightBannerProvider extends ChangeNotifier {
       );
       _banners = fetched;
       _isLoading = false;
+      _hasFetched = true;
       notifyListeners();
     } on ApiException catch (e) {
       _errorMessage = e.message;
       _isLoading = false;
+      _hasFetched = true;
       notifyListeners();
     } catch (e) {
       _errorMessage = 'Failed to load banners: ${e.toString()}';
       _isLoading = false;
+      _hasFetched = true;
       notifyListeners();
     }
   }
